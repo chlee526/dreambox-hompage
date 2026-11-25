@@ -17,6 +17,7 @@ export type PortfolioType = {
     isSlide: boolean;
     slideList: PortfolioImageItem[];
     thumbnailList: PortfolioImageItem[];
+    isThumbFit?: boolean;
     imgList: (PortfolioImageItem | undefined)[];
     infos?: { topic: string; info: string }[];
 };

@@ -81,17 +81,23 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      transition: height 0.35s ease-in;
+      transition: height 0.25s ease-in-out;
 
       > img {
         // next/image의 fill이 position/inset/width/height를 인라인으로 지정하므로 object-fit, opacity만 제어
         object-fit: contain;
-        transition: opacity 0.35s ease-in-out; // opacity만 animate
+        transition: opacity 0.45s ease-in-out; // opacity만 animate
 
         &.img-hover {
           opacity: 0;
         }
       }
+    }
+
+    // 꽉 차 보이는 썸네일은 이미지를 영역 크기의 90%로 제한 (fill 인라인 width/height 대신 scale 사용)
+    // 기본/호버 이미지 모두 적용해야 크로스페이드 중 크기가 튀지 않음
+    &.is-thumb-fit > .image-wrap > img {
+      transform: scale(0.9);
     }
 
     > .name-wrap {

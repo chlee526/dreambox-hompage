@@ -25,7 +25,7 @@ function PortfolioItem({ portfolio, priority }: { portfolio: PortfolioType; prio
     const hoverImage = portfolio.thumbnailList[1]?.url ?? defaultImage;
 
     return (
-        <Link href={`/portfolio/${portfolio.seq}`} className="portfolio-list-item">
+        <Link href={`/portfolio/${portfolio.seq}`} className={`portfolio-list-item${portfolio.isThumbFit ? ' is-thumb-fit' : ''}`}>
             <div className="image-wrap">
                 <Image className="img-default" src={defaultImage} alt={portfolio.name} fill sizes={IMAGE_SIZES} priority={priority} loading={priority ? undefined : 'lazy'} />
                 <Image className="img-hover" src={hoverImage} alt={portfolio.name} fill sizes={IMAGE_SIZES} loading="lazy" />

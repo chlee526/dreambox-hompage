@@ -1,10 +1,45 @@
 /**
  * category : plan(시딩박스 / 기획패키지) | savary(싸바리) | dan(단상자) | shop(쇼핑백) | etc(커스텀/인쇄물) | custom(커스텀)
  * isSlide(boolean) : 메인페이지 포트폴리오 섹션 슬라이더 포함 여부
+ * isThumbFit(boolean, 선택) : 썸네일이 꽉 차 보이는 경우 true → 목록에서 기본 썸네일을 90% 크기로 제한
  * infos > topic : 품명, 형태, 지종, 인쇄, 코팅, 후가공, 원단, 부자재
  */
 
 export const portfolioData = [
+  {
+    seq: 'db_032',
+    name: 'OSOI 가방 PR패키지',
+    category: ['plan', 'savary'],
+    isSlide: true,
+    slideList: [{ url: '/assets/image/portfolio/db_032/img1.png' }, { url: '/assets/image/portfolio/db_032/img2.png' }, { url: '/assets/image/portfolio/db_032/img4.png' }, { url: '/assets/image/portfolio/db_032/img8.png' }],
+    thumbnailList: [{ url: '/assets/image/portfolio/db_032/thum1.png' }, { url: '/assets/image/portfolio/db_032/thum2.png' }],
+    isThumbFit: true,
+    imgList: [{ url: '/assets/image/portfolio/db_032/img1.png' }, { url: '/assets/image/portfolio/db_032/img2.png' }, { url: '/assets/image/portfolio/db_032/img3.png' }, { url: '/assets/image/portfolio/db_032/img4.png' }, , { url: '/assets/image/portfolio/db_032/img5.png' }, { url: '/assets/image/portfolio/db_032/img6.png' }],
+    infos: [
+      { topic: '품명', info: 'OSOI - 가방 PR패키지' },
+      { topic: '형태', info: '3단형 싸바리' },
+      { topic: '지종', info: '하드보드 1500g, 아트지 150g,  알리킹 300g(패드)' },
+      { topic: '인쇄', info: 'UV 인쇄 별색2도' },
+      { topic: '코팅', info: '무광 라미' },
+      { topic: '형압', info: '양각 형압' },
+    ],
+  },
+  {
+    seq: 'db_031',
+    name: 'OLENS 누디링 시딩 패키지',
+    category: ['plan', 'savary'],
+    isSlide: false,
+    slideList: [],
+    thumbnailList: [{ url: '/assets/image/portfolio/db_031/thum1.png' }, { url: '/assets/image/portfolio/db_031/thum2.png' }],
+    imgList: [{ url: '/assets/image/portfolio/db_031/img1.png' }, { url: '/assets/image/portfolio/db_031/img2.png' }, { url: '/assets/image/portfolio/db_031/img3.png' }, { url: '/assets/image/portfolio/db_031/img4.png' }, , { url: '/assets/image/portfolio/db_031/img5.png' }, { url: '/assets/image/portfolio/db_031/img6.png' }],
+    infos: [
+      { topic: '품명', info: 'OLENS - 누디링 시딩패키지' },
+      { topic: '형태', info: '표지+지함형 싸바리' },
+      { topic: '지종', info: '하드보드 1200g, 인스퍼 스무드 128g, 인스퍼 스무드 350g(패드)' },
+      { topic: '인쇄', info: 'UV 인쇄 4도' },
+      { topic: '후가공', info: '에폭시' },
+    ],
+  },
   {
     seq: 'db_030',
     name: 'DOB 고데기 시딩패키지',
