@@ -6,6 +6,8 @@ import Image from 'next/image';
 import PwModal from './PwModal';
 import { getKstToday } from '@/lib/date';
 
+const PAGE_GROUP_SIZE = 10;
+
 interface ContactItem {
     seq: number;
     title: string;
@@ -63,6 +65,12 @@ export default function ContactTable({ data, perPage = 10, detailBasePath }: Con
     const startIndex = (currentPage - 1) * perPage;
     const currentData = filtered.slice(startIndex, startIndex + perPage);
 
+    // 페이지 번호를 10개 단위 그룹으로 표시 (1~10, 11~20 ...)
+    const groupStart = Math.floor((currentPage - 1) / PAGE_GROUP_SIZE) * PAGE_GROUP_SIZE + 1;
+    const groupEnd = Math.min(groupStart + PAGE_GROUP_SIZE - 1, totalPages);
+    const hasPrevGroup = groupStart > 1;
+    const hasNextGroup = groupEnd < totalPages;
+
     const handleSearch = () => {
         setSearchKeyword(inputValue);
         setCurrentPage(1);
@@ -115,16 +123,24 @@ export default function ContactTable({ data, perPage = 10, detailBasePath }: Con
             </div>
 
             <div className="pagination">
+                <button className="page-btn prev double" onClick={() => setCurrentPage(groupStart - PAGE_GROUP_SIZE)} disabled={!hasPrevGroup}>
+                    <Image src="/assets/image/icon/chevron-left.svg" alt="" width={20} height={20} unoptimized />
+                    <Image src="/assets/image/icon/chevron-left.svg" alt="이전 10페이지" width={20} height={20} unoptimized />
+                </button>
                 <button className="page-btn prev" onClick={() => setCurrentPage((p) => Math.max(1, p - 1))} disabled={currentPage === 1}>
                     <Image src="/assets/image/icon/chevron-left.svg" alt="이전" width={20} height={20} unoptimized />
                 </button>
-                {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+                {Array.from({ length: Math.max(0, groupEnd - groupStart + 1) }, (_, i) => groupStart + i).map((page) => (
                     <button key={page} className={`page-btn${currentPage === page ? ' active' : ''}`} onClick={() => setCurrentPage(page)}>
                         {page}
                     </button>
                 ))}
                 <button className="page-btn next" onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))} disabled={currentPage === totalPages}>
                     <Image src="/assets/image/icon/chevron-right.svg" alt="다음" width={20} height={20} unoptimized />
+                </button>
+                <button className="page-btn next double" onClick={() => setCurrentPage(groupStart + PAGE_GROUP_SIZE)} disabled={!hasNextGroup}>
+                    <Image src="/assets/image/icon/chevron-right.svg" alt="" width={20} height={20} unoptimized />
+                    <Image src="/assets/image/icon/chevron-right.svg" alt="다음 10페이지" width={20} height={20} unoptimized />
                 </button>
             </div>
 
