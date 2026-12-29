@@ -104,7 +104,7 @@ export default function ContactTable({ data, perPage = 10, detailBasePath }: Con
                                 )}
                                 {item.date.slice(0, 10) === today && <span className="new-badge">N</span>}
                             </td>
-                            <td>{maskAuthor(item.author)}</td>
+                            <td className="author">{maskAuthor(item.author)}</td>
                             <td>{item.date}</td>
                         </tr>
                     ))}

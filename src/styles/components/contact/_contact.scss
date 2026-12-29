@@ -67,6 +67,7 @@
           }
           .col-author {
             width: 16rem;
+            text-wrap: wrap;
 
             .admin-layout & {
               width: 16rem;
@@ -135,6 +136,12 @@
 
             &:hover {
               background-color: #f5f5f5;
+            }
+
+            td.author {
+              overflow: hidden;
+              text-overflow: ellipsis;
+              white-space: nowrap;
             }
 
             td.title {
