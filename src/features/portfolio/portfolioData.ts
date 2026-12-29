@@ -34,7 +34,7 @@ export const portfolioData = [
     imgList: [{ url: '/assets/image/portfolio/db_031/img1.png' }, { url: '/assets/image/portfolio/db_031/img2.png' }, { url: '/assets/image/portfolio/db_031/img3.png' }, { url: '/assets/image/portfolio/db_031/img4.png' }, , { url: '/assets/image/portfolio/db_031/img5.png' }, { url: '/assets/image/portfolio/db_031/img6.png' }],
     infos: [
       { topic: '품명', info: 'OLENS - 누디링 시딩패키지' },
-      { topic: '형태', info: '표지+지함형 싸바리' },
+      { topic: '형태', info: '자석형(표지지함) 싸바리' },
       { topic: '지종', info: '하드보드 1200g, 인스퍼 스무드 128g, 인스퍼 스무드 350g(패드)' },
       { topic: '인쇄', info: 'UV 인쇄 4도' },
       { topic: '후가공', info: '에폭시' },
@@ -50,7 +50,7 @@ export const portfolioData = [
     imgList: [{ url: '/assets/image/portfolio/db_030/img1.png' }, { url: '/assets/image/portfolio/db_030/img2.png' }, { url: '/assets/image/portfolio/db_030/img3.png' }, { url: '/assets/image/portfolio/db_030/img4.png' }, , { url: '/assets/image/portfolio/db_030/img5.png' }, { url: '/assets/image/portfolio/db_030/img6.png' }, { url: '/assets/image/portfolio/db_030/img7.png' }],
     infos: [
       { topic: '품명', info: 'DOB - 고데기 시딩패키지' },
-      { topic: '형태', info: '표지+지함형 싸바리' },
+      { topic: '형태', info: '자석형(표지지함) 싸바리' },
       { topic: '지종', info: '아트지 140g, 백KE골 × 아이보리 300g(패드)' },
       { topic: '인쇄', info: '인디고 인쇄' },
       { topic: '코팅', info: '무광 라미' },
@@ -77,7 +77,7 @@ export const portfolioData = [
     ],
     infos: [
       { topic: '품명', info: 'Spotify - 스포티파이하우스서울 시딩패키지' },
-      { topic: '형태', info: '표지+지함형 싸바리' },
+      { topic: '형태', info: '자석형(표지지함) 싸바리' },
       { topic: '지종', info: '흑기사 140g, 흑기사 350g(패드)' },
       { topic: '인쇄', info: '실크 인쇄 별색 1도' },
     ],
@@ -178,7 +178,7 @@ export const portfolioData = [
     imgList: [{ url: '/assets/image/portfolio/db_012/img1.png' }, { url: '/assets/image/portfolio/db_012/img2.png' }, { url: '/assets/image/portfolio/db_012/img3.png' }, { url: '/assets/image/portfolio/db_012/img4.png' }, { url: '/assets/image/portfolio/db_012/img5.png' }, { url: '/assets/image/portfolio/db_012/img6.png' }, { url: '/assets/image/portfolio/db_012/img7.png' }],
     infos: [
       { topic: '품명', info: '하이네켄 - 하이네켄 기프트 패키지' },
-      { topic: '형태', info: '표지+지함 싸바리' },
+      { topic: '형태', info: '자석형(표지지함) 싸바리' },
       { topic: '지종', info: '아트지 140g' },
       { topic: '인쇄', info: '옵셋인쇄 4도' },
       { topic: '코팅', info: '무광 라미네이팅' },
@@ -328,7 +328,7 @@ export const portfolioData = [
     imgList: [{ url: '/assets/image/portfolio/db_004/img1.png' }, { url: '/assets/image/portfolio/db_004/img2.png' }, { url: '/assets/image/portfolio/db_004/img3.png' }, { url: '/assets/image/portfolio/db_004/img4.png' }, { url: '/assets/image/portfolio/db_004/img5.png' }, { url: '/assets/image/portfolio/db_004/img6.png' }],
     infos: [
       { topic: '품명', info: 'CARIN - 카린 안경 기프트 패키지' },
-      { topic: '형태', info: '표지+지함 싸바리' },
+      { topic: '형태', info: '자석형(표지지함) 싸바리' },
       { topic: '지종', info: '아트지 140g, SC마닐라 350g' },
       { topic: '인쇄', info: '옵셋인쇄 별색 2도, 별색 1도' },
       { topic: '코팅', info: '무광 라미네이팅' },
@@ -359,7 +359,7 @@ export const portfolioData = [
     imgList: [{ url: '/assets/image/portfolio/db_008/img1.png' }, { url: '/assets/image/portfolio/db_008/img2.png' }, { url: '/assets/image/portfolio/db_008/img3.png' }, { url: '/assets/image/portfolio/db_008/img4.png' }, { url: '/assets/image/portfolio/db_008/img5.png' }, { url: '/assets/image/portfolio/db_008/img6.png' }],
     infos: [
       { topic: '품명', info: 'OLENS - OLENS x Jooshica 시딩 패키지' },
-      { topic: '형태', info: '표지+지함 싸바리' },
+      { topic: '형태', info: '자석형(표지지함) 싸바리' },
       { topic: '지종', info: '아트지 140g, 아이보리 300g' },
       { topic: '인쇄', info: '옵셋인쇄 4도' },
       { topic: '코팅', info: '무광 라미네이팅' },
@@ -410,7 +410,7 @@ export const portfolioData = [
     imgList: [{ url: '/assets/image/portfolio/db_013/img1.png' }, { url: '/assets/image/portfolio/db_013/img2.png' }, { url: '/assets/image/portfolio/db_013/img3.png' }, { url: '/assets/image/portfolio/db_013/img4.png' }, { url: '/assets/image/portfolio/db_013/img5.png' }, { url: '/assets/image/portfolio/db_013/img6.png' }],
     infos: [
       { topic: '품명', info: '케어셀 LED 마스크 패키지' },
-      { topic: '형태', info: '표지+지함 싸바리' },
+      { topic: '형태', info: '자석형(표지지함) 싸바리' },
       { topic: '지종', info: '아트지 140g, 흑지, SC마닐라 300g' },
       { topic: '인쇄', info: '옵셋인쇄 별색 1도, 별색 2도, 별색 1도' },
       { topic: '코팅', info: '무광 라미네이팅, 유광 라미네이팅' },
@@ -426,7 +426,7 @@ export const portfolioData = [
     imgList: [{ url: '/assets/image/portfolio/db_014/img1.png' }, { url: '/assets/image/portfolio/db_014/img2.png' }, { url: '/assets/image/portfolio/db_014/img3.png' }, { url: '/assets/image/portfolio/db_014/img4.png' }, { url: '/assets/image/portfolio/db_014/img5.png' }],
     infos: [
       { topic: '품명', info: '다산제약 - 다산제약 유산균 패키지' },
-      { topic: '형태', info: '표지+지함 싸바리' },
+      { topic: '형태', info: '자석형(표지지함) 싸바리' },
       { topic: '지종', info: '아트지 140g, SC마닐라 + 아트지 140g(패드)' },
       { topic: '인쇄', info: '옵셋인쇄 별색 3도' },
       { topic: '코팅', info: '무광 라미네이팅' },
@@ -457,7 +457,7 @@ export const portfolioData = [
     imgList: [{ url: '/assets/image/portfolio/db_019/img1.png' }, { url: '/assets/image/portfolio/db_019/img2.png' }, { url: '/assets/image/portfolio/db_019/img3.png' }, { url: '/assets/image/portfolio/db_019/img4.png' }, { url: '/assets/image/portfolio/db_019/img5.png' }, { url: '/assets/image/portfolio/db_019/img6.png' }],
     infos: [
       { topic: '품명', info: '포스파민 영양제 패키지' },
-      { topic: '형태', info: '표지+지함 싸바리' },
+      { topic: '형태', info: '자석형(표지지함) 싸바리' },
       { topic: '지종', info: '아트지 140g + 증착금지필름, sc마닐라 350g(패드)' },
       { topic: '인쇄', info: '별색 4도' },
       { topic: '코팅', info: '무광 라미네이팅' },
@@ -489,7 +489,7 @@ export const portfolioData = [
     imgList: [{ url: '/assets/image/portfolio/db_018/img1.png' }, { url: '/assets/image/portfolio/db_018/img2.png' }, { url: '/assets/image/portfolio/db_018/img3.png' }, { url: '/assets/image/portfolio/db_018/img4.png' }, { url: '/assets/image/portfolio/db_018/img5.png' }, { url: '/assets/image/portfolio/db_018/img6.png' }],
     infos: [
       { topic: '품명', info: '식스엘 프로바이오틱스 패키지' },
-      { topic: '형태', info: '표지+지함 싸바리' },
+      { topic: '형태', info: '자석형(표지지함) 싸바리' },
       { topic: '지종', info: '크라프트지 130g, 크라프트지 300g(패드)' },
       { topic: '인쇄', info: 'UV인쇄 별색 4도' },
       { topic: '후가공', info: '백박' },

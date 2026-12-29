@@ -12,9 +12,10 @@ interface UploadedFile {
 
 interface FileUploadProps {
     onFilesChange?: (files: File[]) => void;
+    readOnly?: boolean;
 }
 
-export default function FileUpload({ onFilesChange }: FileUploadProps) {
+export default function FileUpload({ onFilesChange, readOnly = false }: FileUploadProps) {
     const [files, setFiles] = useState<UploadedFile[]>([]);
     const inputRef = useRef<HTMLInputElement>(null);
 
@@ -58,8 +59,8 @@ export default function FileUpload({ onFilesChange }: FileUploadProps) {
         <div className="file-upload">
             <div
                 className="drop-zone"
-                onClick={() => inputRef.current?.click()}
-                onDrop={handleDrop}
+                onClick={() => !readOnly && inputRef.current?.click()}
+                onDrop={(e) => (readOnly ? e.preventDefault() : handleDrop(e))}
                 onDragOver={(e) => e.preventDefault()}
             >
                 <span className="drop-text">클릭 또는 파일을 여기로 드래그하세요</span>

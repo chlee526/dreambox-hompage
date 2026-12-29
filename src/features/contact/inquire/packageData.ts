@@ -5,7 +5,7 @@ export const packageList = [
       { name: '2단형', url: '/assets/image/inquire-package/savary1.png' },
       { name: '3단형', url: '/assets/image/inquire-package/savary2.png' },
       { name: '서랍형', url: '/assets/image/inquire-package/savary3.png' },
-      { name: '표지+지함형', url: '/assets/image/inquire-package/savary4.png' },
+      { name: '자석형(표지지함)', url: '/assets/image/inquire-package/savary4.png' },
     ],
   },
   {

@@ -100,6 +100,8 @@ export default function InquireForm({ packageList, initialData, adminMode = fals
     const isValid =
         REQUIRED_FIELDS.every((key) => fields[key].trim() !== '') &&
         selectedPackage !== null &&
+        pSizeFields.every((v) => v.trim() !== '') &&
+        content.trim() !== '' &&
         (isEdit ? isChanged : policyChecked);
 
     const handleDelete = async () => {
@@ -163,7 +165,7 @@ export default function InquireForm({ packageList, initialData, adminMode = fals
     };
 
     return (
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} className={adminMode ? 'is-readonly' : undefined}>
             <div className="info-item default">
                 <div className="header">
                     고객 기본 정보
@@ -173,21 +175,21 @@ export default function InquireForm({ packageList, initialData, adminMode = fals
                 <div className="row">
                     <div className="row-item w-[50%]">
                         <strong className="require">업체명</strong>
-                        <input type="text" name="company" placeholder="업체명 or 개인" value={fields.company} onChange={handleChange} />
+                        <input type="text" name="company" placeholder="업체명 or 개인" readOnly={adminMode} value={fields.company} onChange={handleChange} />
                     </div>
                     <div className="row-item w-[50%]">
                         <strong className="require">이름</strong>
-                        <input type="text" name="name" placeholder="담당자명 / 직책" value={fields.name} onChange={handleChange} />
+                        <input type="text" name="name" placeholder="담당자명 / 직책" readOnly={adminMode} value={fields.name} onChange={handleChange} />
                     </div>
                 </div>
                 <div className="row">
                     <div className="row-item w-[33%]">
                         <strong className="require">연락처</strong>
-                        <input type="text" name="phone" value={fields.phone} onChange={handleChange} />
+                        <input type="text" name="phone" readOnly={adminMode} value={fields.phone} onChange={handleChange} />
                     </div>
                     <div className="row-item w-[33%]">
                         <strong className="require">이메일</strong>
-                        <input type="email" name="email" value={fields.email} onChange={handleChange} />
+                        <input type="email" name="email" readOnly={adminMode} value={fields.email} onChange={handleChange} />
                     </div>
                     <div className="row-item w-[33%]">
                         <strong className="require">비밀번호</strong>
@@ -201,60 +203,60 @@ export default function InquireForm({ packageList, initialData, adminMode = fals
                 <div className="row">
                     <div className="row-item w-[100%]">
                         <strong className="require">제목</strong>
-                        <input type="text" name="title" value={fields.title} onChange={handleChange} />
+                        <input type="text" name="title" readOnly={adminMode} value={fields.title} onChange={handleChange} />
                     </div>
                 </div>
                 <div className="row">
                     <div className="row-item w-[100%] is-package">
                         <strong className="require">패키지 형태</strong>
-                        <PackageSelect packageList={packageList} initialValue={initialData?.package} onPackageChange={setSelectedPackage} />
+                        <PackageSelect packageList={packageList} initialValue={initialData?.package} onPackageChange={setSelectedPackage} readOnly={adminMode} />
                     </div>
                 </div>
                 <div className="row">
                     <div className="row-item w-[50%]">
                         <strong className="require">제작 수량</strong>
-                        <input type="text" name="amount" placeholder="제작 수량에 따라 견적 금액 차이가 날 수 있습니다" value={fields.amount} onChange={handleChange} />
+                        <input type="text" name="amount" placeholder="제작 수량에 따라 견적 금액 차이가 날 수 있습니다" readOnly={adminMode} value={fields.amount} onChange={handleChange} />
                     </div>
                     <div className="row-item w-[50%]">
-                        <strong>패키지 사이즈</strong>
-                        <input type="text" placeholder="장(가로)mm" value={pSizeFields[0]} onChange={(e) => setPSizeFields((p) => [e.target.value, p[1], p[2]])} />
-                        <input type="text" placeholder="폭(세로)mm" value={pSizeFields[1]} onChange={(e) => setPSizeFields((p) => [p[0], e.target.value, p[2]])} />
-                        <input type="text" placeholder="고(높이)mm" value={pSizeFields[2]} onChange={(e) => setPSizeFields((p) => [p[0], p[1], e.target.value])} />
+                        <strong className="require">패키지 사이즈</strong>
+                        <input type="text" placeholder="장(가로)mm" readOnly={adminMode} value={pSizeFields[0]} onChange={(e) => setPSizeFields((p) => [e.target.value, p[1], p[2]])} />
+                        <input type="text" placeholder="폭(세로)mm" readOnly={adminMode} value={pSizeFields[1]} onChange={(e) => setPSizeFields((p) => [p[0], e.target.value, p[2]])} />
+                        <input type="text" placeholder="고(높이)mm" readOnly={adminMode} value={pSizeFields[2]} onChange={(e) => setPSizeFields((p) => [p[0], p[1], e.target.value])} />
                     </div>
                 </div>
                 <div className="row">
                     <div className="row-item w-[50%]">
                         <strong>내용물 종류</strong>
-                        <input type="text" placeholder="정확한 내용물을 기재해주시면 견적 산출에 도움이 됩니다" value={contents} onChange={(e) => setContents(e.target.value)} />
+                        <input type="text" placeholder="정확한 내용물을 기재해주시면 견적 산출에 도움이 됩니다" readOnly={adminMode} value={contents} onChange={(e) => setContents(e.target.value)} />
                     </div>
                     <div className="row-item w-[50%]">
                         <strong>내용물 사이즈</strong>
-                        <input type="text" placeholder="장(가로)mm" value={cSizeFields[0]} onChange={(e) => setCSizeFields((p) => [e.target.value, p[1], p[2]])} />
-                        <input type="text" placeholder="폭(세로)mm" value={cSizeFields[1]} onChange={(e) => setCSizeFields((p) => [p[0], e.target.value, p[2]])} />
-                        <input type="text" placeholder="고(높이)mm" value={cSizeFields[2]} onChange={(e) => setCSizeFields((p) => [p[0], p[1], e.target.value])} />
+                        <input type="text" placeholder="장(가로)mm" readOnly={adminMode} value={cSizeFields[0]} onChange={(e) => setCSizeFields((p) => [e.target.value, p[1], p[2]])} />
+                        <input type="text" placeholder="폭(세로)mm" readOnly={adminMode} value={cSizeFields[1]} onChange={(e) => setCSizeFields((p) => [p[0], e.target.value, p[2]])} />
+                        <input type="text" placeholder="고(높이)mm" readOnly={adminMode} value={cSizeFields[2]} onChange={(e) => setCSizeFields((p) => [p[0], p[1], e.target.value])} />
                     </div>
                 </div>
                 <div className="row">
                     <div className="row-item w-[50%]">
                         <strong>납기 희망일</strong>
-                        <input type="text" placeholder="ex)2026년 01월 01일" value={deadline} onChange={(e) => setDeadline(e.target.value)} />
+                        <input type="text" placeholder="ex)2026년 01월 01일" readOnly={adminMode} value={deadline} onChange={(e) => setDeadline(e.target.value)} />
                     </div>
                     <div className="row-item w-[50%]">
                         <strong>예산</strong>
-                        <input type="text" placeholder="예산을 기재해 주시면 예산에 맞춘 견적산출 및 제안이 가능합니다" value={budget} onChange={(e) => setBudget(e.target.value)} />
+                        <input type="text" placeholder="예산을 기재해 주시면 예산에 맞춘 견적산출 및 제안이 가능합니다" readOnly={adminMode} value={budget} onChange={(e) => setBudget(e.target.value)} />
                     </div>
                 </div>
                 <div className="row">
                     <div className="row-item w-[100%]">
-                        <strong>문의 내용</strong>
-                        <textarea placeholder="제작에 관한 궁금하신 내용 및 전달 사항을 자유롭게 적어주세요" value={content} onChange={(e) => setContent(e.target.value)} />
+                        <strong className="require">문의 내용</strong>
+                        <textarea placeholder="제작에 관한 궁금하신 내용 및 전달 사항을 자유롭게 적어주세요" readOnly={adminMode} value={content} onChange={(e) => setContent(e.target.value)} />
                     </div>
                 </div>
                 <div className="row is-file">
                     <div className="row-item w-[100%]">
                         <strong>첨부파일</strong>
                         <div className="file-upload">
-                            <FileUpload onFilesChange={setAttachedFiles} />
+                            <FileUpload onFilesChange={setAttachedFiles} readOnly={adminMode} />
                             {existingFiles.length > 0 && (
                                 <ul className="file-list">
                                     {existingFiles.map((url, i) => {
@@ -266,7 +268,7 @@ export default function InquireForm({ packageList, initialData, adminMode = fals
                                                 <a href={url} target="_blank" rel="noopener noreferrer" className="file-name">
                                                     {name}
                                                 </a>
-                                                <button type="button" className="file-remove" onClick={() => setExistingFiles((prev) => prev.filter((f) => f !== url))}>
+                                                <button type="button" className="file-remove" onClick={() => !adminMode && setExistingFiles((prev) => prev.filter((f) => f !== url))}>
                                                     ✕
                                                 </button>
                                             </li>

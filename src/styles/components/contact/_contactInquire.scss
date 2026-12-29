@@ -42,7 +42,7 @@
           > .row {
             .row-item {
               > strong {
-                width: 10rem;
+                width: 10.9rem;
               }
             }
           }
@@ -324,5 +324,14 @@
         }
       }
     }
+  }
+}
+
+// 관리자 견적문의 상세: 읽기 전용이지만 일반 입력 화면과 동일하게 표시
+form.is-readonly {
+  input[readonly],
+  textarea[readonly] {
+    background-color: #ffffff;
+    color: #333333;
   }
 }
